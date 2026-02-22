@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday My Love ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            overflow: hidden;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            margin-top: 80px;
+        }
+
+        h1 {
+            font-size: 40px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        p {
+            font-size: 20px;
+            margin: 15px 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            background-color: white;
+            color: #ff4d6d;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff; }
+            to { text-shadow: 0 0 25px #ff1744, 0 0 40px #ff80ab; }
+        }
+
+        /* Cake */
+        .cake {
+            position: relative;
+            margin: 40px auto;
+            width: 120px;
+            height: 100px;
+            background: #ffccd5;
+            border-radius: 10px;
+        }
+
+        .candle {
+            position: absolute;
+            top: -40px;
+            left: 55px;
+            width: 10px;
+            height: 30px;
+            background: yellow;
+        }
+
+        .flame {
+            position: absolute;
+            top: -60px;
+            left: 52px;
+            width: 15px;
+            height: 20px;
+            background: orange;
+            border-radius: 50%;
+            animation: flicker 0.3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(1.2); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio autoplay loop>
+        <source src="romantic-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="container">
+        <h1>Happy Birthday My Love ❤️</h1>
+
+        <!-- Change Name Here -->
+        <p>My dearest <strong>sneha</strong>,</p>
+
+        <p>You are my happiness, my smile, my everything 💖</p>
+        <p>May your birthday sparkle like fireworks tonight! 🎆</p>
+
+        <div class="cake">
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+
+        <button onclick="showMessage()">Click for Special Message 💌</button>
+        <p id="surprise"></p>
+    </div>
+
+<script>
+function showMessage() {
+    document.getElementById("surprise").innerHTML =
+    "I am so lucky to have you in my life. I love you forever! ❤️🎂";
+}
+
+/* Fireworks Animation */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+    let x = Math.random() * canvas.width;
+    let y = Math.random() * canvas.height / 2;
+
+    for (let i = 0; i < 50; i++) {
+        particles.push({
+            x: x,
+            y: y,
+            radius: 2,
+            color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+            speedX: (Math.random() - 0.5) * 6,
+            speedY: (Math.random() - 0.5) * 6,
+            life: 100
+        });
+    }
+}
+
+function animate() {
+    requestAnimationFrame(animate);
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.life--;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+}
+
+setInterval(createFirework, 800);
+animate();
+</script>
+
+</body>
+</html>
